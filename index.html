@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Новогодняя математическая экспедиция</title>
+<style>
+:root{--ink:#183654;--gold:#f2c76c;--gold-dark:#c99437;--ice:#eaf7fb;--green:#17634f;--red:#c84b58}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:clamp(10px,2vw,24px);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 10%,#fff8df 0 2px,transparent 3px),radial-gradient(circle at 82% 28%,#fff 0 2px,transparent 3px),linear-gradient(145deg,#102b4b 0%,#1b5875 52%,#123b58 100%);background-size:125px 125px,170px 170px,auto;overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.snow i{position:absolute;top:-30px;color:#ffffff9c;font-style:normal;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.app{position:relative;z-index:1;max-width:1050px;margin:auto}
+.top{text-align:center;color:#fff;margin:0 auto 16px}
+.kicker{display:inline-block;padding:5px 13px;border:1px solid #ffffff55;border-radius:99px;background:#ffffff12;color:#ffe6a3;font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(25px,4.5vw,43px);line-height:1.05;margin:10px 0 6px;text-shadow:0 4px 0 #091e35}
+.top p{margin:0;color:#d8eaf5;font-size:clamp(13px,2vw,16px)}
+.panel{background:linear-gradient(180deg,#fffdf7,#fff4dd);border:4px solid var(--gold);border-radius:26px;padding:clamp(12px,2.6vw,25px);box-shadow:0 16px 42px #06182d80,inset 0 0 0 2px #fff}
+.navline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.navbtn{border:0;border-radius:99px;padding:10px 16px;font-size:14px;font-weight:900;background:#e8f2f7;color:#244965;box-shadow:0 3px 0 #c5d9e5;cursor:pointer}
+.navbtn.primary{background:linear-gradient(#ffe49b,#f1c25b);color:#513b0e;box-shadow:0 3px 0 #c69336}
+.navbtn:disabled{opacity:.38;cursor:not-allowed}
+.counter{font-weight:900;color:#315371;font-size:13px;white-space:nowrap}
+.progress{height:7px;background:#eadfc8;border-radius:99px;overflow:hidden;margin:-5px 0 16px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#63bfa3,#e8b84d);border-radius:99px;transition:width .25s}
+.slidehead{text-align:center;margin:0 auto 14px}
+.slidehead h2{font-size:clamp(21px,3.2vw,31px);margin:0 0 5px;color:#183b5b}
+.slidehead p{margin:0;color:#718294;font-size:14px}
+.story{max-width:800px;margin:0 auto 14px;text-align:center;color:#5f7385;font-size:13px}
+.equations{display:grid;gap:10px;max-width:930px;margin:0 auto 17px}
+.eq{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:clamp(9px,2vw,22px);min-height:76px;padding:8px 12px;border-radius:17px;background:#fff;border:1px solid #f0e4ca;box-shadow:0 4px 0 #ead9b7;white-space:nowrap;overflow:hidden}
+.item{display:inline-flex;align-items:center;justify-content:center;min-width:0;gap:2px;font-size:clamp(33px,5vw,55px);line-height:1.05;white-space:nowrap}
+.item.duo{font-size:clamp(27px,4vw,44px);letter-spacing:-.12em}
+.op{font-size:clamp(22px,3.5vw,34px);font-weight:950;color:#1d3e5d;white-space:nowrap}
+.num{font-size:clamp(24px,3.8vw,36px);font-weight:950;color:#1d3e5d;white-space:nowrap}
+.eq.final{background:linear-gradient(110deg,#fff8df,#fff);border:2px dashed #e6bc5d;min-height:84px;gap:clamp(6px,1.5vw,16px)}
+.final-answer{flex:0 0 clamp(50px,7vw,76px);width:clamp(50px,7vw,76px);height:clamp(42px,5vw,52px);border:2px solid #dfbd68;border-radius:11px;background:#fff;text-align:center;font-size:clamp(20px,3vw,27px);font-weight:950;color:#173a5c;outline:none;padding:0 2px}
+.final-answer:focus,.value-input:focus{border-color:#c99a37;box-shadow:0 0 0 3px #f7e6bd}
+.final-answer.correct,.value-input.correct{border-color:#39a47b;background:#edfff6}
+.final-answer.wrong,.value-input.wrong{border-color:#df6670;background:#fff0f1}
+.label-title{text-align:center;font-weight:950;font-size:17px;margin:17px 0 5px;color:#214462}
+.instruction{text-align:center;color:#718294;font-size:13px;margin:0 0 12px}
+.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;max-width:900px;margin:0 auto}
+.value-card{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:9px 11px;border-radius:14px;background:#fff;border:1px solid #eadfc8;box-shadow:0 3px 0 #eadfc8}
+.value-name{display:flex;align-items:center;gap:7px;min-width:0;font-weight:800;font-size:13px}
+.value-icon{font-size:27px;white-space:nowrap}
+.pine-svg{display:block;width:1.55em;height:1.35em;overflow:visible;filter:drop-shadow(0 2px 1px #17335424)}
+.ornament-svg{display:block;width:1.2em;height:1.45em;overflow:visible;filter:drop-shadow(0 2px 2px #17335430)}
+.pine-item,.ornament-item{overflow:visible}
+.value-icon.ornament-icon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:40px;flex:0 0 34px}
+.value-icon.ornament-icon .ornament-svg{width:34px;height:40px}
+.value-icon.pine-icon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 34px}
+.value-icon.pine-icon .pine-svg{width:34px;height:34px}
+.value-input{width:66px;flex:0 0 66px;height:40px;border:2px solid #cbd9e4;border-radius:10px;background:#f8fbfd;text-align:center;font-size:20px;font-weight:900;color:#173a5c;outline:none}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px auto 0}
+.feedback{text-align:center;min-height:25px;margin:12px 0 0;font-size:14px;font-weight:850;color:#42627c}
+.feedback.good{color:var(--green)}.feedback.bad{color:var(--red)}
+.success{display:none;text-align:center;margin:9px auto 0;padding:11px 14px;max-width:620px;border-radius:14px;background:#eafff4;border:1px solid #a8dfc6;color:#176448;font-weight:850}
+.success.show{display:block}
+.dots{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:15px auto 0}
+.dot{width:28px;height:28px;border:0;border-radius:50%;background:#e4edf2;color:#355570;font-weight:900;font-size:12px;cursor:pointer}
+.dot.active{background:#f3cc70;color:#513b0e;box-shadow:0 2px 0 #c99a3b}
+.dot.done{background:#bce9d7;color:#176448}
+.footer{text-align:center;color:#d5e6f1;font-size:11px;margin:13px 0 0}
+@media(max-width:620px){
+ body{padding:8px}
+ .panel{border-width:3px;border-radius:19px;padding:10px 8px}
+ .navline{margin-bottom:10px}.navbtn{padding:9px 12px;font-size:12px}
+ .eq{gap:clamp(5px,1.6vw,10px);min-height:65px;padding:7px 5px}
+ .item{font-size:clamp(25px,7vw,39px)}.item.duo{font-size:clamp(21px,5.8vw,31px)}
+ .op{font-size:clamp(17px,4.5vw,24px)}.num{font-size:clamp(19px,5vw,26px)}
+ .eq.final{min-height:70px;gap:clamp(4px,1.2vw,8px)}
+ .values{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .value-card{padding:7px 8px}.value-name{font-size:12px;gap:4px}.value-icon{font-size:23px}
+ .value-input{width:54px;flex-basis:54px;height:38px;font-size:18px}
+ .story{font-size:12px;margin-bottom:10px}
+}
+@media(max-width:360px){
+ .eq{gap:4px;padding:6px 3px}
+ .item{font-size:24px}.item.duo{font-size:20px}.op{font-size:16px}.num{font-size:18px}
+ .final-answer{flex-basis:43px;width:43px;height:37px}
+ .value-input{width:47px;flex-basis:47px}
+}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<div class="app">
+<header class="top">
+ <div class="kicker">❄ Новогодняя математическая экспедиция ❄</div>
+ <h1>Шесть праздничных загадок</h1>
+ <p>Решай примеры, открывай следующие слайды и собирай новогодние секреты!</p>
+</header>
+<main class="panel">
+ <div class="navline">
+  <button class="navbtn" id="prev">← Назад</button>
+  <div class="counter" id="counter">Слайд 1 из 7</div>
+  <button class="navbtn primary" id="next">Далее →</button>
+ </div>
+ <div class="progress"><span id="progressBar"></span></div>
+ <section class="slidehead">
+  <h2 id="slideTitle"></h2>
+  <p id="slideSubtitle"></p>
+ </section>
+ <p class="story" id="story"></p>
+ <div class="equations" id="equations"></div>
+ <div class="label-title">Введи значения символов</div>
+ <p class="instruction">Заполни поля со значениями символов, затем впиши ответ в последнюю строку и нажми «Проверить».</p>
+ <div class="values" id="values"></div>
+ <div class="actions">
+  <button class="navbtn primary" id="check">Проверить ответы</button>
+  <button class="navbtn" id="reset">Очистить слайд</button>
+ </div>
+ <div class="feedback" id="feedback" aria-live="polite">Удачи! 🎄</div>
+ <div class="success" id="success"></div>
+ <div class="dots" id="dots" aria-label="Переход к слайду"></div>
+</main>
+<p class="footer">Подсказка: соблюдай порядок действий. На каждом слайде — новая задача!</p>
+</div>
+<script>
+const puzzles = [{"title":"Секрет праздничных символов","subtitle":"Начни новогоднее расследование и найди значения всех символов.","story":"На заснеженной площади спрятан первый числовой код. Расшифруй символы и вычисли последнее выражение.","symbols":[{"id":"tree","name":"Ёлочка","icon":"🎄","value":15},{"id":"gift","name":"Подарок","icon":"🎁","value":6},{"id":"flake","name":"Снежинка","icon":"❄️","value":3}],"rows":[[{"icon":"🎄"},{"op":"+"},{"icon":"🎄"},{"op":"="},{"num":"30"}],[{"icon":"🎁"},{"op":"+"},{"icon":"🎁"},{"op":"="},{"num":"12"}],[{"icon":"❄️"},{"op":"+"},{"icon":"❄️"},{"op":"× 3"},{"op":"="},{"num":"12"}]],"final":[{"icon":"🎄"},{"op":"+"},{"text":"("},{"icon":"🎁"},{"op":"+"},{"icon":"❄️"},{"text":")"},{"op":"×"},{"icon":"❄️"}],"answer":42,"hint":"Не забывай о порядке действий."},{"title":"Пингвинья новогодняя загадка","subtitle":"Дед Мороз, подарок и пингвин приготовили непростую проверку.","story":"На Северном полюсе нашли три числовые подсказки. В этой загадке одно из значений может оказаться отрицательным.","symbols":[{"id":"santa","name":"Дед Мороз","icon":"🎅","value":15},{"id":"gift","name":"Подарок","icon":"🎁","value":11},{"id":"penguin","name":"Пингвин","icon":"🐧","value":-22}],"rows":[[{"icon":"🎅"},{"op":"+"},{"icon":"🎅"},{"op":"+"},{"icon":"🎅"},{"op":"="},{"num":"45"}],[{"icon":"🎁"},{"op":"+"},{"icon":"🎁"},{"op":"+"},{"icon":"🎅"},{"op":"="},{"num":"37"}],[{"icon":"🎁"},{"op":"×"},{"icon":"🎁"},{"op":"+"},{"icon":"🐧"},{"op":"="},{"num":"99"}]],"final":[{"icon":"🎅"},{"op":"+"},{"icon":"🎁"},{"op":"+"},{"icon":"🐧"}],"answer":4,"hint":"Проверь, может ли значение пингвина быть отрицательным."},{"title":"Праздник в зимнем лесу","subtitle":"Помоги снеговику, оленю и ёлочке разгадать числовую загадку.","story":"В лесу готовят праздник. Снеговик знает первое число, олень — второе, а ёлочка хранит ещё одну подсказку.","symbols":[{"id":"snowman","name":"Снеговик","icon":"☃️","value":14},{"id":"deer","name":"Олень","icon":"🦌","value":7},{"id":"tree","name":"Ёлочка","icon":"🎄","value":12},{"id":"cookie","name":"Пряник","icon":"🍪","value":21}],"rows":[[{"icon":"☃️"},{"op":"+"},{"icon":"🦌"},{"op":"+"},{"icon":"☃️"},{"op":"="},{"num":"35"}],[{"icon":"🎄"},{"op":"− 5"},{"op":"+"},{"icon":"🎄"},{"op":"="},{"num":"19"}],[{"icon":"🍪"},{"op":"="},{"icon":"🦌"},{"op":"+"},{"icon":"🦌"},{"op":"+"},{"icon":"🦌"}],[{"icon":"🎄"},{"op":"+ 9"},{"op":"="},{"icon":"🍪"}]],"final":[{"icon":"🍪"},{"op":"+"},{"icon":"🎄"},{"op":"+"},{"icon":"☃️"}],"answer":47,"hint":"Если пряник равен сумме трёх оленей, сначала найди значение пряника."},{"title":"Угощение для зимних гостей","subtitle":"Разгадай, сколько стоят блинчики, торт и чашка горячего шоколада.","story":"На праздничной ярмарке каждый символ обозначает свою цену. Реши подсказки, чтобы получить итоговую сумму.","symbols":[{"id":"pancake","name":"Блинчики","icon":"🥞","value":4},{"id":"cake","name":"Торт","icon":"🍰","value":16},{"id":"cocoa","name":"Горячий шоколад","icon":"☕","value":7},{"id":"bell","name":"Колокольчик","icon":"🔔","value":7}],"rows":[[{"icon":"🥞"},{"op":"+"},{"icon":"🍰"},{"op":"+"},{"icon":"🍰"},{"op":"="},{"num":"36"}],[{"num":"14"},{"op":"−"},{"icon":"☕"},{"op":"="},{"icon":"🔔"}],[{"icon":"🔔"},{"op":"="},{"icon":"☕"}],[{"icon":"🍰"},{"op":"÷ 2"},{"op":"="},{"num":"8"}]],"final":[{"icon":"🥞"},{"op":"×"},{"icon":"🔔"},{"op":"−"},{"icon":"🍰"}],"answer":12,"hint":"Колокольчик и чашка горячего шоколада имеют одинаковое значение."},{"title":"Мастерская новогодних игрушек","subtitle":"Найди числа, которые спрятались в веточке, прянике, эльфе и шаре.","story":"В мастерской сломался счётчик игрушек. Помоги эльфам восстановить его показания.","symbols":[{"id":"branch","name":"Еловая веточка","icon":"pine","value":9},{"id":"ginger","name":"Имбирный человечек","icon":"🍪","value":1},{"id":"elf","name":"Эльф","icon":"🧝","value":4},{"id":"ornament","name":"Ёлочный шар","icon":"ornament","value":4}],"rows":[[{"icon":"pine"},{"op":"+"},{"icon":"🍪"},{"op":"+"},{"icon":"pine"},{"op":"="},{"num":"19"}],[{"icon":"🧝"},{"op":"+"},{"icon":"🧝"},{"op":"+"},{"icon":"ornament"},{"op":"="},{"num":"12"}],[{"icon":"ornament"},{"op":"− 3"},{"op":"="},{"icon":"🍪"}],[{"icon":"🧝"},{"op":"="},{"icon":"ornament"}]],"final":[{"icon":"ornament"},{"op":"+"},{"icon":"🍪"},{"op":"+"},{"icon":"pine"}],"answer":14,"hint":"Эльф и ёлочный шар обозначают одно и то же число."},{"title":"Сани Деда Мороза","subtitle":"Эльф, снеговик и Дед Мороз приготовили последнюю числовую проверку.","story":"Перед отправлением саней нужно ввести секретный код. Разгадай три подсказки и не забудь порядок действий.","symbols":[{"id":"santa","name":"Дед Мороз","icon":"🎅","value":12},{"id":"elf","name":"Эльф","icon":"🧝","value":2},{"id":"snowman","name":"Снеговик","icon":"☃️","value":15}],"rows":[[{"icon":"🎅"},{"op":"+"},{"icon":"🎅"},{"op":"+"},{"icon":"🎅"},{"op":"="},{"num":"36"}],[{"icon":"🧝"},{"op":"×"},{"icon":"☃️"},{"op":"+"},{"icon":"🎅"},{"op":"="},{"num":"42"}],[{"icon":"🧝"},{"op":"×"},{"icon":"🧝"},{"op":"×"},{"icon":"🧝"},{"op":"="},{"num":"8"}]],"final":[{"icon":"🎅"},{"op":"−"},{"icon":"🧝"},{"op":"×"},{"icon":"☃️"}],"answer":-18,"hint":"Сначала выполни умножение, затем вычитание."}];
+let current = 0;
+let completed = new Set();
+const $ = id => document.getElementById(id);
+
+function el(tag, cls, text){
+ const node=document.createElement(tag);
+ if(cls) node.className=cls;
+ if(text!==undefined) node.textContent=text;
+ return node;
+}
+const pineSvg = `<svg class="pine-svg" viewBox="0 0 120 100" role="img" aria-label="Красивая еловая веточка с иголками">
+ <defs>
+  <linearGradient id="pineNeedles" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0d5138"/><stop offset=".55" stop-color="#278653"/><stop offset="1" stop-color="#76b96a"/></linearGradient>
+  <linearGradient id="pineStem" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#654126"/><stop offset="1" stop-color="#b17a43"/></linearGradient>
+ </defs>
+ <path d="M12 88 Q49 64 105 13" fill="none" stroke="url(#pineStem)" stroke-width="5" stroke-linecap="round"/>
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="url(#pineNeedles)" stroke-width="5">
+   <path d="M20 82 L7 65 M20 82 L6 83 M26 77 L8 54 M26 77 L10 72 M33 72 L16 47 M33 72 L15 66 M40 66 L22 39 M40 66 L21 60"/>
+   <path d="M47 60 L29 33 M47 60 L28 54 M54 54 L37 27 M54 54 L35 48 M61 48 L45 21 M61 48 L43 42"/>
+   <path d="M69 41 L54 16 M69 41 L51 35 M77 34 L64 12 M77 34 L61 28 M86 27 L76 8 M86 27 L72 22 M96 18 L89 5 M96 18 L84 14"/>
+   <path d="M18 84 L30 96 M26 78 L39 91 M34 72 L47 85 M42 65 L55 78 M50 58 L63 71 M58 51 L71 64 M66 44 L79 57 M74 37 L88 49 M83 29 L97 41"/>
+  </g>
+  <g stroke="#a6d887" stroke-width="1.8" opacity=".9">
+   <path d="M18 80 L8 66 M32 69 L18 49 M46 58 L31 36 M60 47 L47 25 M75 33 L65 14 M89 22 L82 8"/>
+  </g>
+ </g>
+ <g transform="translate(5 72)">
+  <path d="M0 0 Q7 -8 13 -1 Q16 6 9 12 Q2 10 0 0Z" fill="#9a6337"/>
+  <path d="M5 -2 L10 7 M2 2 L9 10" stroke="#d8a46a" stroke-width="1.4" fill="none"/>
+ </g>
+</svg>`;
+const ornamentSvg = `<svg class="ornament-svg" viewBox="0 0 100 120" role="img" aria-label="Ёлочный шар на золотой верёвочке">
+ <defs>
+  <radialGradient id="bauble" cx="32%" cy="25%" r="70%"><stop stop-color="#e9fff1"/><stop offset=".22" stop-color="#63c69a"/><stop offset=".68" stop-color="#16805f"/><stop offset="1" stop-color="#07513f"/></radialGradient>
+  <linearGradient id="goldCap" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1b0"/><stop offset=".5" stop-color="#d9a63e"/><stop offset="1" stop-color="#8f6425"/></linearGradient>
+ </defs>
+ <path d="M50 2 C50 9 50 14 50 22" stroke="#9a7137" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <path d="M44 18 Q50 12 56 18 L56 25 L44 25Z" fill="url(#goldCap)" stroke="#a8792d" stroke-width="1"/>
+ <path d="M39 24 L61 24 L59 32 L41 32Z" fill="url(#goldCap)" stroke="#a8792d" stroke-width="1"/>
+ <circle cx="50" cy="69" r="34" fill="url(#bauble)" stroke="#0d634b" stroke-width="2"/>
+ <path d="M28 49 Q37 35 51 38" fill="none" stroke="#e4fff0" stroke-width="5" opacity=".65" stroke-linecap="round"/>
+ <path d="M27 70 Q50 90 73 70 M32 53 Q50 67 68 53" fill="none" stroke="#d9f3e5" stroke-width="1.8" opacity=".8"/>
+ <g fill="#f6e6a5" opacity=".95">
+  <path d="M50 48 L53 58 L63 58 L55 64 L58 74 L50 68 L42 74 L45 64 L37 58 L47 58Z"/>
+  <circle cx="31" cy="78" r="2"/><circle cx="69" cy="78" r="2"/><circle cx="50" cy="91" r="2"/>
+ </g>
+ <circle cx="50" cy="69" r="34" fill="none" stroke="#ffffff" stroke-width="1.5" opacity=".35"/>
+</svg>`;
+function appendSymbolIcon(parent, icon, extraClass=""){
+ if(icon==="pine" || icon==="ornament"){
+   const holder=el("span",extraClass);
+   holder.innerHTML=icon==="pine"?pineSvg:ornamentSvg;
+   parent.appendChild(holder);
+ }else{
+   parent.appendChild(el("span",extraClass,icon));
+ }
+}
+function renderToken(token){
+ if(token.icon){
+   const custom=token.icon==="pine" || token.icon==="ornament";
+   const node=el("span","item"+(token.icon.length>3?" duo":"")+(token.icon==="pine"?" pine-item":"")+(token.icon==="ornament"?" ornament-item":""));
+   if(custom) node.innerHTML=token.icon==="pine"?pineSvg:ornamentSvg;
+   else node.textContent=token.icon;
+   return node;
+ }
+ if(token.text!==undefined) return el("span","op",token.text);
+ if(token.op!==undefined) return el("span","op",token.op);
+ if(token.num!==undefined) return el("span","num",token.num);
+ return el("span","op","");
+}
+function render(){
+ const p=puzzles[current];
+ $("slideTitle").textContent=p.title;
+ $("slideSubtitle").textContent=p.subtitle;
+ $("story").textContent=p.story;
+ $("counter").textContent=`Слайд ${current+1} из ${puzzles.length}`;
+ $("progressBar").style.width=((current+1)/puzzles.length*100)+"%";
+ $("prev").disabled=current===0;
+ $("next").disabled=current===puzzles.length-1;
+ $("next").textContent=current===puzzles.length-1?"Последний слайд":"Далее →";
+ $("equations").replaceChildren();
+ p.rows.forEach(row=>{
+   const line=el("div","eq");
+   row.forEach(tok=>line.appendChild(renderToken(tok)));
+   $("equations").appendChild(line);
+ });
+ const final=el("div","eq final");
+ p.final.forEach(tok=>final.appendChild(renderToken(tok)));
+ const answer=el("input","final-answer");
+ answer.type="number";answer.inputMode="decimal";answer.id="finalAnswer";
+ answer.placeholder="?";answer.setAttribute("aria-label","Ответ последнего выражения");
+ final.appendChild(el("span","op","="));
+ final.appendChild(answer);
+ $("equations").appendChild(final);
+
+ $("values").replaceChildren();
+ p.symbols.forEach(sym=>{
+   const card=el("label","value-card");
+   const name=el("span","value-name");
+   appendSymbolIcon(name,sym.icon,"value-icon"+(sym.icon==="pine"?" pine-icon":"")+(sym.icon==="ornament"?" ornament-icon":""));
+   name.appendChild(el("span","",sym.name));
+   const input=el("input","value-input");
+   input.type="number";input.inputMode="decimal";input.id="val-"+sym.id;
+   input.placeholder="?";input.setAttribute("aria-label","Значение: "+sym.name);
+   card.append(name,input);$("values").appendChild(card);
+ });
+ $("feedback").textContent=completed.has(current)?"Этот слайд уже решён. Можно повторить!":"Удачи! 🎄";
+ $("feedback").className="feedback";
+ $("success").textContent="";
+ $("success").className="success";
+ $("dots").replaceChildren();
+ puzzles.forEach((_,i)=>{
+   const b=el("button","dot"+(i===current?" active":"")+(completed.has(i)?" done":""));
+   b.type="button";b.textContent=String(i+1);b.setAttribute("aria-label","Перейти к слайду "+(i+1));
+   b.addEventListener("click",()=>go(i));
+   $("dots").appendChild(b);
+ });
+}
+function check(){
+ const p=puzzles[current];
+ let correct=0;
+ p.symbols.forEach(sym=>{
+   const input=$("val-"+sym.id);
+   const ok=input.value.trim()!=="" && Math.abs(Number(input.value)-sym.value)<1e-9;
+   input.classList.toggle("correct",ok);
+   input.classList.toggle("wrong",input.value.trim()!==""&&!ok);
+   if(ok) correct++;
+ });
+ const answer=$("finalAnswer");
+ if(correct!==p.symbols.length){
+   answer.classList.remove("correct","wrong");
+   $("feedback").textContent=`Правильно найдено символов: ${correct} из ${p.symbols.length}. Проверь значения и попробуй ещё раз.`;
+   $("feedback").className="feedback bad";
+   $("success").className="success";
+   return;
+ }
+ const finalOK=answer.value.trim()!=="" && Math.abs(Number(answer.value)-p.answer)<1e-9;
+ answer.classList.toggle("correct",finalOK);
+ answer.classList.toggle("wrong",answer.value.trim()!==""&&!finalOK);
+ if(finalOK){
+   completed.add(current);
+   $("feedback").textContent="Отлично! Все ответы верны! ✨";
+   $("feedback").className="feedback good";
+   $("success").textContent=`Загадка разгадана! Итоговый ответ: ${p.answer}.`;
+   $("success").className="success show";
+   $("dots").children[current].classList.add("done");
+ }else{
+   $("feedback").textContent="Значения символов верны. Теперь проверь итоговое выражение.";
+   $("feedback").className="feedback bad";
+   $("success").className="success";
+ }
+}
+function go(i){
+ current=Math.max(0,Math.min(puzzles.length-1,i));
+ render();
+}
+$("prev").addEventListener("click",()=>go(current-1));
+$("next").addEventListener("click",()=>go(current+1));
+$("check").addEventListener("click",check);
+$("reset").addEventListener("click",()=>{
+ $("values").querySelectorAll("input").forEach(x=>{x.value="";x.classList.remove("correct","wrong")});
+ const a=$("finalAnswer");a.value="";a.classList.remove("correct","wrong");
+ $("feedback").textContent="Поля очищены. Попробуй ещё раз! 🎅";
+ $("feedback").className="feedback";
+ $("success").className="success";
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Enter" && e.target.matches("input")) check();
+});
+for(let i=0;i<24;i++){
+ const f=el("i");f.textContent="❄";f.style.left=Math.random()*100+"%";
+ f.style.animationDuration=(9+Math.random()*12)+"s";
+ f.style.animationDelay=(-Math.random()*18)+"s";
+ f.style.fontSize=(10+Math.random()*14)+"px";$("snow").appendChild(f);
+}
+render();
+</script>
+</body>
+</html>
